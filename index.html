@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Svādhyāya Sloka Club</title>
+  <link rel="icon" type="image/x-icon" href="/images/icon.png">
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #FDC830 100%);
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        html, body {
+            height: 100%;
+        }
+        
+        .mantra-banner {
+            background: white;
+            width: 100%;
+            overflow: hidden;
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .mantra-slide {
+            display: flex;
+            animation: slideMantra 40s linear infinite;
+            white-space: nowrap;
+        }
+        
+        .mantra-text {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #FDC830 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 0 50px;
+        }
+        
+        @keyframes slideMantra {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .app-container {
+            width: 100%;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            max-width: 900px;
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 18px;
+            margin: 0;
+            opacity: 0.95;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+        
+        .player-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 600px;
+        }
+        
+        .player-select {
+            margin-bottom: 20px;
+        }
+        
+        .player-select label {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .player-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .player-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Georgia', serif;
+        }
+        
+        .player-input:focus {
+            outline: none;
+            border-color: #FF6B35;
+        }
+        
+        .current-player {
+            background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .current-player h3 {
+            margin: 0 0 10px 0;
+            color: #FF6B35;
+            font-size: 20px;
+        }
+        
+        .current-player p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .scoreboard-toggle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .scoreboard {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 700px;
+            overflow-x: auto; /* allow horizontal scroll on small screens */
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .scoreboard h2 {
+            margin: 0 0 20px 0;
+            color: #FF6B35;
+            text-align: center;
+            font-size: 28px;
+        }
+        
+        .scoreboard-table {
+            width: 100%;
+            max-width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; /* allow cells to wrap instead of expanding */
+        }
+        
+        .scoreboard-table th {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+            white-space: normal;        /* allow wrapping */
+            word-break: break-word;     /* break long words/URLs */
+            overflow-wrap: anywhere;    /* better wrapping behavior */
+        }
+        
+        .scoreboard-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            white-space: normal;        /* allow wrapping */
+            word-break: break-word;     /* break long words/URLs */
+            overflow-wrap: anywhere;    /* better wrapping behavior */
+        }
+        
+        .scoreboard-table tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .rank-badge {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .rank-1 { background: #FFD700; color: #333; }
+        .rank-2 { background: #C0C0C0; color: #333; }
+        .rank-3 { background: #CD7F32; color: white; }
+        .rank-other { background: #ddd; color: #666; }
+        
+        .progress-bar {
+            width: 100%;
+            max-width: 600px;
+            height: 12px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .stat-box {
+            background: rgba(255,255,255,0.95);
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FF6B35;
+        }
+        
+        .flashcard-container {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+        
+        .flashcard {
+            width: 100%;
+            min-height: 450px;
+            position: relative;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-face {
+            position: absolute;
+            width: 100%;
+            min-height: 450px;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: white;
+
+            /* make faces non-interactive by default; enable only the visible one */
+            pointer-events: none;
+        }
+        
+        /* stacking and pointer-event rules to ensure only the visible face is interactive */
+        .flashcard .card-front { z-index: 2; }
+        .flashcard .card-back  { z-index: 1; }
+
+        /* when not flipped: front interactive, back not */
+        .flashcard:not(.flipped) .card-front { pointer-events: auto; }
+        .flashcard:not(.flipped) .card-back  { pointer-events: none;  }
+
+        /* when flipped: back interactive, front not */
+        .flashcard.flipped .card-front { pointer-events: none; z-index: 1; }
+        .flashcard.flipped .card-back  { pointer-events: auto; z-index: 2; }
+        
+        .card-front {
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFFACD 100%);
+        }
+        
+        .card-back {
+            background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%);
+            transform: rotateY(180deg);
+        }
+        
+        .verse-number {
+            font-size: 18px;
+            color: #FF6B35;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .sanskrit-text {
+            font-size: 24px;
+            line-height: 1.8;
+            text-align: center;
+            color: #333;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .translation-text {
+            font-size: 18px;
+            line-height: 1.7;
+            text-align: center;
+            color: #444;
+            max-width: 600px;
+        }
+        
+        .flip-hint {
+            font-size: 14px;
+            color: #999;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        .text-hidden {
+            filter: blur(8px);
+            user-select: none;
+            pointer-events: none;
+        }
+        
+        .reveal-btn {
+            margin-top: 15px;
+            padding: 10px 25px;
+            font-size: 16px;
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            filter: none !important;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .reveal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .reveal-btn:active {
+            transform: translateY(0);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+        
+        .btn-info {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            color: white;
+        }
+        
+        .completion-message {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        
+        .completion-message h2 {
+            font-size: 36px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .completion-message p {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .emoji {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes slideMantra {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        @keyframes haribolPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                top: -10%;
+                opacity: 0.9;
+            }
+            100% {
+                top: 110%;
+                opacity: 0;
+                transform: rotate(720deg);
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .error-message {
+            background: #dc3545;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .empty-scoreboard {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        @media (max-width: 768px) {
+            .mantra-text {
+                font-size: 16px;
+                padding: 0 30px;
+            }
+            
+            .header h1 {
+                font-size: 36px;
+            }
+            
+            .header p {
+                font-size: 16px;
+            }
+            
+            .card-face {
+                padding: 30px 20px;
+                min-height: 400px;
+            }
+            
+            .sanskrit-text {
+                font-size: 20px;
+            }
+            
+            .translation-text {
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+                font-size: 16px;
+            }
+            
+            .scoreboard-table {
+                font-size: 12px;
+            }
+            
+            .scoreboard-table th,
+            .scoreboard-table td {
+                padding: 8px;
+            }
+        }
+
+        /* footer mantra banner (reuses .mantra-slide animation) */
+        .footer-banner {
+            background: white;
+            width: 100%;
+            overflow: hidden;
+            padding: 8px 0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+            position: relative;
+            margin-top: 12px;
+        }
+        .footer-banner .mantra-slide {
+            animation-duration: 30s; /* slightly faster */
+        }
+        .footer-banner .mantra-text {
+            font-size: 14px;
+            padding: 0 30px;
+            font-weight: 600;
+        }
+
+        /* Add these CSS rules near the scoreboard / responsive CSS area */
+        .scoreboard {
+		overflow-x: auto; /* allow horizontal scroll on small screens */
+		-webkit-overflow-scrolling: touch;
+	}
+
+	/* make table respect container and wrap long text */
+	.scoreboard-table {
+		width: 100%;
+		max-width: 100%;
+		table-layout: fixed; /* allow cells to wrap instead of expanding */
+		border-collapse: collapse;
+	}
+
+	/* allow breaking/ wrapping inside table cells */
+	.scoreboard-table th,
+	.scoreboard-table td {
+		white-space: normal;        /* allow wrapping */
+		word-break: break-word;     /* break long words/URLs */
+		overflow-wrap: anywhere;    /* better wrapping behavior */
+	}
+
+	/* smaller padding on very small screens to help fit */
+	@media (max-width: 420px) {
+		.scoreboard-table th,
+		.scoreboard-table td {
+			padding: 8px;
+			font-size: 12px;
+		}
+	}
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="mantra-banner">
+   <div class="mantra-slide"><span class="mantra-text">Chant Hare Krsna Mahamantra : Hare Kṛṣṇa, Hare Kṛṣṇa, Kṛṣṇa Kṛṣṇa, Hare Hare, Hare Rāma, Hare Rāma, Rāma Rāma, Hare Hare &amp; Be Happy ✨</span> <span class="mantra-text">Chant Hare Krsna Mahamantra : Hare Kṛṣṇa, Hare Kṛṣṇa, Kṛṣṇa Kṛṣṇa, Hare Hare, Hare Rāma, Hare Rāma, Rāma Rāma, Hare Hare &amp; Be Happy ✨</span>
+   </div>
+  </div>
+  <main class="app-container">
+   <header class="header">
+    <h1 id="main-title">Svādhyāya Sloka Club</h1>
+    <p id="subtitle"> 🙏✨ Learn Bhagavad-Gītā Ślokas — One Card at a Time Strengthen your memory, deepen your meditation, and carry the wisdom of the Gītā wherever you go. This interactive flash-card game helps you learn and retain ślokas in a fun and devotional way🎉.</p>
+   </header>
+   <div class="player-section">
+    <div class="player-select">
+     <div style="text-align: center; font-size: 24px; color: #FF6B35; font-weight: bold; margin-bottom: 20px;">
+      Hare Krishna! 🙏✨
+     </div><label for="player-name-input">Enter Your Name:</label>
+     <div class="player-controls"><input type="text" id="player-name-input" class="player-input" placeholder="Your name..."> <button class="btn btn-primary" id="start-session-btn"> <span id="start-btn-text">Start Session</span> <span id="start-btn-loading" class="loading hidden"></span> </button>
+     </div>
+     <div id="player-error" class="error-message hidden"></div>
+    </div>
+    <div id="current-player-info" class="current-player hidden">
+     <h3 id="player-name-display"></h3>
+     <p id="player-stats-display"></p>
+    </div>
+   </div>
+   <div class="scoreboard-toggle"><button class="btn btn-info" id="toggle-scoreboard-btn">🏆 Show Scoreboard</button>
+   </div>
+   <div id="scoreboard-section" class="scoreboard hidden">
+    <h2>🏆 Sloka Club Leaderboard</h2>
+    <div id="scoreboard-content"></div>
+   </div>
+   <div id="learning-area" class="hidden">
+    <div class="progress-bar">
+     <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="stats">
+     <div class="stat-box">
+      <div class="stat-label">
+       Current Sloka
+      </div>
+      <div class="stat-value" id="current-card">
+       1
+      </div>
+     </div>
+     <div class="stat-box">
+      <div class="stat-label">
+       Total Slokas
+      </div>
+      <div class="stat-value" id="total-cards">
+       37
+      </div>
+     </div>
+     <div class="stat-box">
+      <div class="stat-label">
+       Completed
+      </div>
+      <div class="stat-value" id="completed-count">
+       0
+      </div>
+     </div>
+    </div>
+    <div id="flashcard-area">
+     <div class="flashcard-container">
+      <div class="flashcard" id="flashcard">
+       <div class="card-face card-front">
+        <div class="verse-number" id="verse-front">
+         Bg. 2.7
+        </div>
+        <div class="sanskrit-text" id="sanskrit-text"></div><button class="reveal-btn" id="reveal-sanskrit-btn">👁️ Reveal Full Verse</button>
+        <div class="flip-hint">
+         💫 Click card to see translation
+        </div>
+       </div>
+       <div class="card-face card-back">
+        <div class="verse-number" id="verse-back">
+         Bg. 2.7
+        </div>
+        <div class="translation-text" id="translation-text"></div><button class="reveal-btn" id="reveal-translation-btn">👁️ Reveal Full Translation</button>
+        <div class="flip-hint">
+         💫 Click card to see Sanskrit
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="controls"><button class="btn btn-secondary" id="prev-btn">⬅️ Previous</button> <button class="btn btn-primary" id="flip-btn">🔄 Flip Card</button> <button class="btn btn-success" id="next-btn">Next ➡️</button>
+     </div>
+     <div class="controls"><button class="btn btn-danger" id="end-session-btn">💾 End Session</button>
+     </div>
+    </div>
+    <div id="completion-area" class="hidden">
+     <div class="completion-message">
+      <div class="emoji">
+       🎉
+      </div>
+      <h2>Congratulations!</h2>
+      <p>You've completed all 37 Bhagavad Gita slokas!</p>
+      <p id="completion-stats"></p>
+     </div>
+     <div class="controls"><button class="btn btn-primary" id="restart-btn">🔄 Start Again</button> <button class="btn btn-secondary" id="new-session-btn">👤 New Player</button>
+     </div>
+    </div>
+   </div>
+  </main>
+  <div class="footer-banner">
+    <div class="mantra-slide">
+      <span class="mantra-text">Dedicated to His Divine Grace A. C Bhaktivedanta Swami Srila Prabhupada ✨</span>
+      <span class="mantra-text">Dedicated to His Divine Grace A. C Bhaktivedanta Swami Srila Prabhupada ✨</span>
+      <span class="mantra-text">Dedicated to His Divine Grace A. C Bhaktivedanta Swami Srila Prabhupada ✨</span>
+    </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "📖 Svādhyāya Sloka Club 📖",
+            subtitle: "✨ Learn Bhagavad-Gītā Ślokas — One Card at a Time\n\nStrengthen your memory, deepen your meditation, and carry the wisdom of the Gītā wherever you go. This interactive flash-card game helps you learn and retain ślokas in a fun and devotional way."
+        };
+        
+        const slokas = [
+            {
+                verse: "Bg. 2.7",
+                sanskrit: "karpanya-dosopahata-svabhavah\nprcchami tvam dharma-sammudha-cetah\nyac chreyah syan niscitam bruhi tan me\nsisyas te 'ham sadhi mam tvam prapannam",
+                translation: "Now I am confused about my duty and have lost all composure because of miserly weakness. In this condition I am asking You to tell me for certain what is best for me. Now I am Your disciple, and a soul surrendered unto You. Please instruct me."
+            },
+            {
+                verse: "Bg. 2.13",
+                sanskrit: "dehino 'smin yatha dehe\nkaumaram yauvanam jara\ntatha dehantara-praptir\ndhiras tatra na muhyati",
+                translation: "As the embodied soul continuously passes, in this body, from boyhood to youth to old age, the soul similarly passes into another body at death. A sober person is not bewildered by such a change."
+            },
+            {
+                verse: "Bg. 2.20",
+                sanskrit: "na jayate mriyate va kadacin\nnayam bhutva bhavita va na bhuyah\najo nityah sasvato 'yam purano\nna hanyate hanyamane sarire",
+                translation: "For the soul there is neither birth nor death at any time. He has not come into being, does not come into being, and will not come into being. He is unborn, eternal, ever-existing and primeval. He is not slain when the body is slain."
+            },
+            {
+                verse: "Bg. 2.44",
+                sanskrit: "bhogaisvarya-prasaktanam\ntayapahrita-cetasam\nvyavasayatmika buddhih\nsamadhau na vidhiyate",
+                translation: "In the minds of those who are too attached to sense enjoyment and material opulence, and who are bewildered by such things, the resolute determination for devotional service to the Supreme Lord does not take place."
+            },
+            {
+                verse: "Bg. 3.27",
+                sanskrit: "prakrteh kriyamanani\ngunaih karmani sarvasah\nahankara-vimudhatma\nkartaham iti manyate",
+                translation: "The spirit soul bewildered by the influence of false ego thinks himself the doer of activities that are in actuality carried out by the three modes of material nature."
+            },
+            {
+                verse: "Bg. 4.2",
+                sanskrit: "evam parampara-praptam\nimam rajarshayo viduh\nsa kaleneha mahata\nyogo nashtah paran-tapa",
+                translation: "This supreme science was thus received through the chain of disciplic succession, and the saintly kings understood it in that way. But in course of time the succession was broken, and therefore the science as it is appears to be lost."
+            },
+            {
+                verse: "Bg. 4.8",
+                sanskrit: "paritranaya sadhunam\nvinasaya ca duskritam\ndharma-samsthapanarthaya\nsambhavami yuge yuge",
+                translation: "To deliver the pious and to annihilate the miscreants, as well as to reestablish the principles of religion, I Myself appear, millennium after millennium."
+            },
+            {
+                verse: "Bg. 4.9",
+                sanskrit: "janma karma ca me divyam\nevam yo vetti tattvatah\ntyaktva deham punar janma\nnaiti mam eti so 'rjuna",
+                translation: "One who knows the transcendental nature of My appearance and activities does not, upon leaving the body, take his birth again in this material world, but attains My eternal abode, O Arjuna."
+            },
+            {
+                verse: "Bg. 4.34",
+                sanskrit: "tad viddhi pranipatena\npariprasnena sevaya\nupadeksyanti te jnanam\njnaninas tattva-darsinah",
+                translation: "Just try to learn the truth by approaching a spiritual master. Inquire from him submissively and render service unto him. The self-realized souls can impart knowledge unto you because they have seen the truth."
+            },
+            {
+                verse: "Bg. 5.22",
+                sanskrit: "ye hi samsparsa-ja bhoga\nduhkha-yonaya eva te\nady-antavantah kaunteya\nna teshu ramate budhah",
+                translation: "An intelligent person does not take part in the sources of misery, which are due to contact with the material senses. O son of Kunti, such pleasures have a beginning and an end, and so the wise man does not delight in them."
+            },
+            {
+                verse: "Bg. 5.29",
+                sanskrit: "bhoktaram yajna-tapasam\nsarva-loka-mahesvaram\nsuhridam sarva-bhutanam\njnatva mam santim rcchati",
+                translation: "A person in full consciousness of Me, knowing Me to be the ultimate beneficiary of all sacrifices and austerities, the Supreme Lord of all planets and demigods, and the benefactor and well-wisher of all living entities, attains peace from the pangs of material miseries."
+            },
+            {
+                verse: "Bg. 6.47",
+                sanskrit: "yoginam api sarvesham\nmad-gatenantar-atmana\nsradddhavan bhajate yo mam\nsa me yukta-tamo matah",
+                translation: "And of all yogis, the one with great faith who always abides in Me, thinks of Me within himself and renders transcendental loving service to Me — he is the most intimately united with Me in yoga and is the highest of all. That is My opinion."
+            },
+            {
+                verse: "Bg. 7.5",
+                sanskrit: "apareyam itas tv anyam\nprakritim viddhi me param\njiva-bhutam maha-baho\nyayedam dharyate jagat",
+                translation: "Besides these, O mighty-armed Arjuna, there is another, superior energy of Mine, which comprises the living entities who are exploiting the resources of this material, inferior nature."
+            },
+            {
+                verse: "Bg. 7.14",
+                sanskrit: "daivi hy esha guna-mayi\nmama maya duratyaya\nmam eva ye prapadyante\nmayam etam taranti te",
+                translation: "This divine energy of Mine, consisting of the three modes of material nature, is difficult to overcome. But those who have surrendered unto Me can easily cross beyond it."
+            },
+            {
+                verse: "Bg. 7.19",
+                sanskrit: "bahunam janmanam ante\njnanavan mam prapadyate\nvasudevah sarvam iti\nsa mahatma su-durlabhah",
+                translation: "After many births and deaths, he who is actually in knowledge surrenders unto Me, knowing Me to be the cause of all causes and all that is. Such a great soul is very rare."
+            },
+            {
+                verse: "Bg. 8.5",
+                sanskrit: "anta-kale ca mam eva\nsmaran muktva kalevaram\nyah prayati sa mad-bhavam\nyati nasty atra samsayah",
+                translation: "And whoever, at the end of his life, quits his body remembering Me alone at once attains My nature. Of this there is no doubt."
+            },
+            {
+                verse: "Bg. 8.16",
+                sanskrit: "a-brahma-bhuvanal lokah\npunar avartino 'rjuna\nmam upetya tu kaunteya\npunar janma na vidyate",
+                translation: "From the highest planet in the material world down to the lowest, all are places of misery wherein repeated birth and death take place. But one who attains to My abode, O son of Kunti, never takes birth again."
+            },
+            {
+                verse: "Bg. 9.2",
+                sanskrit: "raja-vidya raja-guhyam\npavitram idam uttamam\npratyaksavagamam dharmyam\nsu-sukham kartum avyayam",
+                translation: "This knowledge is the king of education, the most secret of all secrets. It is the purest knowledge, and because it gives direct perception of the self by realization, it is the perfection of religion. It is everlasting, and it is joyfully performed."
+            },
+            {
+                verse: "Bg. 9.4",
+                sanskrit: "maya tatam idam sarvam\njagad avyakta-murtina\nmat-sthani sarva-bhutani\nna caham teshv avasthitah",
+                translation: "By Me, in My unmanifested form, this entire universe is pervaded. All beings are in Me, but I am not in them."
+            },
+            {
+                verse: "Bg. 9.14",
+                sanskrit: "satatam kirtayanto mam\nyatantas ca drdha-vratah\nnamasyantash ca mam bhaktya\nnitya-yukta upasate",
+                translation: "Always chanting My glories, endeavoring with great determination, bowing down before Me, these great souls perpetually worship Me with devotion."
+            },
+            {
+                verse: "Bg. 9.25",
+                sanskrit: "yanti deva-vrata devan\npitrn yanti pitr-vratah\nbhutani yanti bhutejya\nyanti mad-yajino 'pi mam",
+                translation: "Those who worship the demigods will take birth among the demigods; those who worship the ancestors go to the ancestors; those who worship ghosts and spirits will take birth among such beings; and those who worship Me will live with Me."
+            },
+            {
+                verse: "Bg. 9.26",
+                sanskrit: "patram pushpam phalam toyam\nyo me bhaktya prayacchati\ntad aham bhakty-upahritam\nasnami prayatatmanah",
+                translation: "If one offers Me with love and devotion a leaf, a flower, a fruit or water, I will accept it."
+            },
+            {
+                verse: "Bg. 9.27",
+                sanskrit: "yat karoshi yad asnasi\nyaj juhoshi dadasi yat\nyat tapasyasi kaunteya\ntat kurushva mad-arpanam",
+                translation: "Whatever you do, whatever you eat, whatever you offer or give away, and whatever austerities you perform — do that, O son of Kunti, as an offering to Me."
+            },
+            {
+                verse: "Bg. 9.29",
+                sanskrit: "samo 'ham sarva-bhuteshu\nna me dveshyo 'sti na priyah\nye bhajanti tu mam bhaktya\nmayi te teshu capy aham",
+                translation: "I envy no one, nor am I partial to anyone. I am equal to all. But whoever renders service unto Me in devotion is a friend, is in Me, and I am also a friend to him."
+            },
+            {
+                verse: "Bg. 10.8",
+                sanskrit: "aham sarvasya prabhavo\nmattah sarvam pravartate\niti matva bhajante mam\nbudha bhava-samanvitah",
+                translation: "I am the source of all spiritual and material worlds. Everything emanates from Me. The wise who perfectly know this engage in My devotional service and worship Me with all their hearts."
+            },
+            {
+                verse: "Bg. 10.9",
+                sanskrit: "mac-citta mad-gata-prana\nbodhayantah parasparam\nkathayantas ca mam nityam\ntushyanti ca ramanti ca",
+                translation: "The thoughts of My pure devotees dwell in Me, their lives are fully devoted to My service, and they derive great satisfaction and bliss from always enlightening one another and conversing about Me."
+            },
+            {
+                verse: "Bg. 10.10",
+                sanskrit: "tesham satata-yuktanam\nbhajatam priti-purvakam\ndadami buddhi-yogam tam\nyena mam upayanti te",
+                translation: "To those who are constantly devoted to serving Me with love, I give the understanding by which they can come to Me."
+            },
+            {
+                verse: "Bg. 10.11",
+                sanskrit: "tesham evanukampartham\naham ajnana-jam tamah\nnasayamy atma-bhava-stho\njnana-dipena bhasvata",
+                translation: "To show them special mercy, I, dwelling in their hearts, destroy with the shining lamp of knowledge the darkness born of ignorance."
+            },
+            {
+                verse: "Bg. 13.22",
+                sanskrit: "purushah prakrti-stho hi\nbhunkte prakrti-jan gunan\nkaranam guna-sango 'sya\nsad-asad-yoni-janmasu",
+                translation: "The living entity in material nature thus follows the ways of life, enjoying the three modes of nature. This is due to his association with that material nature. Thus he meets with good and evil among various species."
+            },
+            {
+                verse: "Bg. 13.23",
+                sanskrit: "upadrashtanumanta ca\nbharta bhokta mahesvara\nparamatmeti capy ukto\ndehe 'smin purushah parah",
+                translation: "Yet in this body there is another, a transcendental enjoyer, who is the Lord, the supreme proprietor, who exists as the overseer and permitter, and who is known as the Supersoul."
+            },
+            {
+                verse: "Bg. 14.26",
+                sanskrit: "mam ca yo 'vyabhicarena\nbhakti-yogena sevate\nsa gunan samatityaitan\nbrahma-bhuyaya kalpate",
+                translation: "One who engages in full devotional service, unfailing in all circumstances, at once transcends the modes of material nature and thus comes to the level of Brahman."
+            },
+            {
+                verse: "Bg. 15.7",
+                sanskrit: "mamaivanso jiva-loke\njiva-bhutah sanatanah\nmanah-shashthanindriyani\nprakrti-sthani karshati",
+                translation: "The living entities in this conditioned world are My eternal fragmental parts. Due to conditioned life, they are struggling very hard with the six senses, which include the mind."
+            },
+            {
+                verse: "Bg. 15.15",
+                sanskrit: "sarvasya caham hrdi sannivishto\nmattah smritir jnanam apohanam ca\nvedais ca sarvair aham eva vedyo\nvedanta-krd veda-vid eva caham",
+                translation: "I am seated in everyone's heart, and from Me come remembrance, knowledge and forgetfulness. By all the Vedas, I am to be known. Indeed, I am the compiler of Vedanta, and I am the knower of the Vedas."
+            },
+            {
+                verse: "Bg. 18.54",
+                sanskrit: "brahma-bhutah prasannatma\nna socati na kankshati\nsamah sarveshu bhuteshu\nmad-bhaktim labhate param",
+                translation: "One who is thus transcendentally situated at once realizes the Supreme Brahman and becomes fully joyful. He never laments or desires to have anything. He is equally disposed toward every living entity. In that state he attains pure devotional service unto Me."
+            },
+            {
+                verse: "Bg. 18.55",
+                sanskrit: "bhaktya mam abhijanati\nyavan yas casmi tattvatah\ntato mam tattvato jnatva\nvisate tad-anantaram",
+                translation: "One can understand Me as I am, as the Supreme Personality of Godhead, only by devotional service. And when one is in full consciousness of Me by such devotion, he can enter into the kingdom of God."
+            },
+            {
+                verse: "Bg. 18.65",
+                sanskrit: "man-mana bhava mad-bhakto\nmad-yaji mam namaskuru\nmam evaishyasi satyam te\npratijane priyo 'si me",
+                translation: "Always think of Me, become My devotee, worship Me and offer your homage unto Me. Thus you will come to Me without fail. I promise you this because you are My very dear friend."
+            },
+            {
+                verse: "Bg. 18.66",
+                sanskrit: "sarva-dharman parityajya\nmam ekam saranam vraja\naham tvam sarva-papebhyo\nmokshayishyami ma sucah",
+                translation: "Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sinful reactions. Do not fear."
+            }
+        ];
+        
+        let currentIndex = 0;
+        let completedSlokas = new Set();
+        let isFlipped = false;
+        let currentPlayer = null;
+        let allPlayers = [];
+        let isScoreboardVisible = false;
+        let isSanskritRevealed = false;
+        let isTranslationRevealed = false;
+        
+        const flashcard = document.getElementById('flashcard');
+        const sanskritText = document.getElementById('sanskrit-text');
+        const translationText = document.getElementById('translation-text');
+        const verseFront = document.getElementById('verse-front');
+        const verseBack = document.getElementById('verse-back');
+        const currentCardEl = document.getElementById('current-card');
+        const totalCardsEl = document.getElementById('total-cards');
+        const completedCountEl = document.getElementById('completed-count');
+        const progressFill = document.getElementById('progress-fill');
+        const flashcardArea = document.getElementById('flashcard-area');
+        const completionArea = document.getElementById('completion-area');
+        const completionStats = document.getElementById('completion-stats');
+        const learningArea = document.getElementById('learning-area');
+        const playerNameInput = document.getElementById('player-name-input');
+        const startSessionBtn = document.getElementById('start-session-btn');
+        const endSessionBtn = document.getElementById('end-session-btn');
+        const currentPlayerInfo = document.getElementById('current-player-info');
+        const playerNameDisplay = document.getElementById('player-name-display');
+        const playerStatsDisplay = document.getElementById('player-stats-display');
+        const playerError = document.getElementById('player-error');
+        const scoreboardSection = document.getElementById('scoreboard-section');
+        const scoreboardContent = document.getElementById('scoreboard-content');
+        const toggleScoreboardBtn = document.getElementById('toggle-scoreboard-btn');
+        const newSessionBtn = document.getElementById('new-session-btn');
+        const startBtnText = document.getElementById('start-btn-text');
+        const startBtnLoading = document.getElementById('start-btn-loading');
+        const revealSanskritBtn = document.getElementById('reveal-sanskrit-btn');
+        const revealTranslationBtn = document.getElementById('reveal-translation-btn');
+        
+        // add your web app URL and secret here (update before deploy)
+        const GOOGLE_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxGV6gZvFu1ZL-GGv9UXJl2ndKmXI-MxjquQ8ExOCaZQsbG4kwBREVm__Q_aaOsmTEpEw/exec";
+        const GOOGLE_SHEETS_SECRET = "fY9fYOz09AaiAlRQt8LnMRXOc"; // set to match your script property or secret
+
+        // JSONP helper using dynamic script tags
+        function jsonpGet(action, params = {}, timeoutMs = 8000) {
+            return new Promise((resolve, reject) => {
+                const callbackName = '__gs_cb_' + Math.random().toString(36).slice(2);
+                params.action = action;
+                params.secret = GOOGLE_SHEETS_SECRET;
+                params.callback = callbackName;
+                const query = Object.keys(params).map(k => k + '=' + encodeURIComponent(params[k])).join('&');
+                const src = GOOGLE_SHEETS_WEBAPP_URL + (GOOGLE_SHEETS_WEBAPP_URL.includes('?') ? '&' : '?') + query;
+
+                const script = document.createElement('script');
+                script.src = src;
+                script.async = true;
+
+                let timer = setTimeout(() => {
+                    cleanup();
+                    reject(new Error('JSONP timeout'));
+                }, timeoutMs);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    if (window[callbackName]) try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[callbackName] = (data) => {
+                    cleanup();
+                    resolve(data);
+                };
+
+                script.onerror = function (err) {
+                    cleanup();
+                    reject(new Error('JSONP script error'));
+                };
+
+                document.head.appendChild(script);
+            });
+        }
+
+        // Replace fetchList/createPlayer/updatePlayer with JSONP variants
+        async function fetchList() {
+            try {
+                const res = await jsonpGet('list', {});
+                // Apps Script returns either array or object; normalize
+                if (Array.isArray(res)) return { isOk: true, data: res };
+                if (res && res.isOk !== false) return { isOk: true, data: res };
+                return { isOk: false, error: res && res.error ? res.error : 'Unknown response' };
+            } catch (err) {
+                console.error('fetchList error', err);
+                return { isOk: false, error: String(err) };
+            }
+        }
+
+        async function createPlayer(player) {
+            try {
+                const playerStr = JSON.stringify(player);
+                const res = await jsonpGet('create', { player: playerStr });
+                return res;
+            } catch (err) {
+                console.error('createPlayer error', err);
+                return { isOk: false, error: String(err) };
+            }
+        }
+
+        async function updatePlayer(player) {
+            try {
+                const playerStr = JSON.stringify(player);
+                const res = await jsonpGet('update', { player: playerStr });
+                return res;
+            } catch (err) {
+                console.error('updatePlayer error', err);
+                return { isOk: false, error: String(err) };
+            }
+        }
+
+        async function initializeDataSdk() {
+            // fetch existing players from spreadsheet on load
+            const result = await fetchList();
+            if (result.isOk) {
+                allPlayers = result.data || [];
+                renderScoreboard();
+            } else {
+                console.warn('Failed to load players:', result.error);
+            }
+        }
+        
+        function getFirstLine(text) {
+            return text.split('\n')[0];
+        }
+        
+        function getFirstFiveWords(text) {
+            const words = text.split(' ');
+            return words.slice(0, 5).join(' ') + (words.length > 5 ? '...' : '');
+        }
+        
+        function updateCard() {
+            const sloka = slokas[currentIndex];
+            
+            // Reset reveal states
+            isSanskritRevealed = false;
+            isTranslationRevealed = false;
+            
+            // Show first line of Sanskrit (visible, not blurred)
+            sanskritText.textContent = getFirstLine(sloka.sanskrit);
+            sanskritText.classList.remove('text-hidden');
+            
+            // Show first 5 words of translation (visible, not blurred)
+            translationText.textContent = getFirstFiveWords(sloka.translation);
+            translationText.classList.remove('text-hidden');
+            
+            verseFront.textContent = sloka.verse;
+            verseBack.textContent = sloka.verse;
+            currentCardEl.textContent = currentIndex + 1;
+            
+            revealSanskritBtn.textContent = '👁️ Reveal Full Verse';
+            revealTranslationBtn.textContent = '👁️ Reveal Full Translation';
+            
+            if (isFlipped) {
+                flashcard.classList.remove('flipped');
+                isFlipped = false;
+            }
+            
+            updateProgress();
+        }
+        
+        function revealSanskrit() {
+            const sloka = slokas[currentIndex];
+            
+            if (!isSanskritRevealed) {
+                sanskritText.textContent = sloka.sanskrit;
+                sanskritText.classList.remove('text-hidden');
+                revealSanskritBtn.textContent = '🙈 Hide Verse';
+                isSanskritRevealed = true;
+            } else {
+                sanskritText.textContent = getFirstLine(sloka.sanskrit);
+                sanskritText.classList.remove('text-hidden');
+                revealSanskritBtn.textContent = '👁️ Reveal Full Verse';
+                isSanskritRevealed = false;
+            }
+        }
+        
+        function revealTranslation() {
+            const sloka = slokas[currentIndex];
+            
+            if (!isTranslationRevealed) {
+                translationText.textContent = sloka.translation;
+                translationText.classList.remove('text-hidden');
+                revealTranslationBtn.textContent = '🙈 Hide Translation';
+                isTranslationRevealed = true;
+            } else {
+                translationText.textContent = getFirstFiveWords(sloka.translation);
+                translationText.classList.remove('text-hidden');
+                revealTranslationBtn.textContent = '👁️ Reveal Full Translation';
+                isTranslationRevealed = false;
+            }
+        }
+        
+        function updateProgress() {
+            const progress = (completedSlokas.size / slokas.length) * 100;
+            progressFill.style.width = progress + '%';
+            completedCountEl.textContent = completedSlokas.size;
+            
+            if (completedSlokas.size === slokas.length) {
+                showCompletion();
+            }
+        }
+        
+        function flipCard() {
+            flashcard.classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+        
+        function nextCard() {
+            completedSlokas.add(currentIndex);
+            
+            showHaribolConfetti();
+            
+            if (currentIndex < slokas.length - 1) {
+                currentIndex++;
+                updateCard();
+            } else {
+                if (completedSlokas.size === slokas.length) {
+                    showCompletion();
+                }
+            }
+        }
+        
+        function showHaribolConfetti() {
+            const confettiContainer = document.createElement('div');
+            confettiContainer.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden;';
+            
+            const haribolText = document.createElement('div');
+            haribolText.textContent = 'Haribol!';
+            haribolText.style.cssText = 'position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); font-size: 72px; font-weight: bold; color: #FF6B35; text-shadow: 3px 3px 6px rgba(0,0,0,0.3); animation: haribolPop 1s ease-out;';
+            confettiContainer.appendChild(haribolText);
+            
+            const colors = ['#FF6B35', '#F7931E', '#FDC830', '#FFD700', '#FF69B4', '#00CED1'];
+            const confettiCount = 50;
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const animationDuration = 2 + Math.random() * 2;
+                const size = 8 + Math.random() * 8;
+                const delay = Math.random() * 0.3;
+                
+                confetti.style.cssText = `
+                    position: absolute;
+                    top: -10%;
+                    left: ${left}%;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: ${color};
+                    opacity: 0.9;
+                    animation: confettiFall ${animationDuration}s linear ${delay}s;
+                    transform: rotate(${Math.random() * 360}deg);
+                `;
+                
+                confettiContainer.appendChild(confetti);
+            }
+            
+            document.body.appendChild(confettiContainer);
+            
+            setTimeout(() => {
+                document.body.removeChild(confettiContainer);
+            }, 4000);
+        }
+        
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        }
+        
+        function showCompletion() {
+            flashcardArea.style.display = 'none';
+            completionArea.style.display = 'block';
+            completionStats.textContent = `You've studied all ${slokas.length} sacred verses from the Bhagavad Gita!`;
+        }
+        
+        async function startSession() {
+            const playerName = playerNameInput.value.trim();
+
+            if (!playerName) {
+                showError("Please enter your name to start");
+                return;
+            }
+
+            if (allPlayers.length >= 999) {
+                showError("Maximum limit of 999 players reached. Please contact your administrator.");
+                return;
+            }
+
+            setLoadingState(true);
+
+            const existingPlayer = allPlayers.find(p => p.player_name.toLowerCase() === playerName.toLowerCase());
+
+            if (existingPlayer) {
+                currentPlayer = existingPlayer;
+                currentIndex = existingPlayer.current_sloka || 0;
+                completedSlokas = new Set();
+                for (let i = 0; i < currentIndex; i++) {
+                    completedSlokas.add(i);
+                }
+
+                const updatedPlayer = {
+                    ...existingPlayer,
+                    total_sessions: (existingPlayer.total_sessions || 0) + 1,
+                    last_updated: new Date().toISOString()
+                };
+
+                // use updatePlayer (sends secret)
+                const result = await updatePlayer(updatedPlayer);
+
+                if (result.isOk) {
+                    currentPlayer = updatedPlayer;
+                    // refresh local list from server to keep leaderboard consistent
+                    const listRes = await fetchList();
+                    if (listRes.isOk) allPlayers = listRes.data;
+                    startLearning();
+                } else {
+                    showError("Failed to update player data. Please try again.");
+                }
+            } else {
+                const newPlayer = {
+                    player_name: playerName,
+                    completed_count: 0,
+                    current_sloka: 0,
+                    last_updated: new Date().toISOString(),
+                    total_sessions: 1
+                };
+
+                // use createPlayer (sends secret)
+                const result = await createPlayer(newPlayer);
+
+                if (result.isOk) {
+                    // refresh players and set currentPlayer from server copy
+                    const listRes = await fetchList();
+                    if (listRes.isOk) {
+                        allPlayers = listRes.data;
+                        currentPlayer = allPlayers.find(p => p.player_name.toLowerCase() === playerName.toLowerCase()) || newPlayer;
+                    } else {
+                        currentPlayer = newPlayer;
+                    }
+                    startLearning();
+                } else {
+                    showError("Failed to create player. Please try again.");
+                }
+            }
+
+            setLoadingState(false);
+        }
+        
+        function startLearning() {
+            hideError();
+            learningArea.classList.remove('hidden');
+            currentPlayerInfo.classList.remove('hidden');
+            playerNameDisplay.textContent = `Playing as: ${currentPlayer.player_name}`;
+            playerStatsDisplay.textContent = `Sessions: ${currentPlayer.total_sessions} | Best: ${currentPlayer.completed_count} slokas`;
+            totalCardsEl.textContent = slokas.length;
+            updateCard();
+        }
+
+        async function endSession() {
+            if (!currentPlayer) return;
+
+            const confirmEnd = document.createElement('div');
+            confirmEnd.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 15px; box-shadow: 0 8px 30px rgba(0,0,0,0.4); z-index: 1000; text-align: center; max-width: 400px;';
+            confirmEnd.innerHTML = `
+                <h3 style="margin: 0 0 15px 0; color: #FF6B35;">End Session</h3>
+                <p style="font-size: 18px; margin-bottom: 20px; color: #333;">Save your progress?</p>
+                <p style="font-size: 14px; margin-bottom: 20px; color: #666;">You've completed ${completedSlokas.size} slokas in this session.</p>
+                <button class="btn btn-success" id="confirm-save" style="margin-right: 10px;">Save Progress</button>
+                <button class="btn btn-secondary" id="cancel-end">Cancel</button>
+            `;
+            
+            const backdrop = document.createElement('div');
+            backdrop.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999;';
+            
+            document.body.appendChild(backdrop);
+            document.body.appendChild(confirmEnd);
+            
+            document.getElementById('confirm-save').onclick = async () => {
+                const saveBtn = document.getElementById('confirm-save');
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<span class="loading"></span>';
+                
+                const updatedPlayer = {
+                    ...currentPlayer,
+                    completed_count: Math.max(completedSlokas.size, currentPlayer.completed_count || 0),
+                    current_sloka: currentIndex,
+                    last_updated: new Date().toISOString()
+                };
+
+                // use updatePlayer (sends secret)
+                const result = await updatePlayer(updatedPlayer);
+
+                if (result.isOk) {
+                    // refresh local players
+                    const listRes = await fetchList();
+                    if (listRes.isOk) allPlayers = listRes.data;
+                    resetSession();
+                    document.body.removeChild(confirmEnd);
+                    document.body.removeChild(backdrop);
+                } else {
+                    showError("Failed to save progress. Please try again.");
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = 'Save Progress';
+                }
+            };
+            
+            document.getElementById('cancel-end').onclick = () => {
+                document.body.removeChild(confirmEnd);
+                document.body.removeChild(backdrop);
+            };
+        }
+        
+        function resetSession() {
+            currentPlayer = null;
+            currentIndex = 0;
+            completedSlokas.clear();
+            isFlipped = false;
+            isSanskritRevealed = false;
+            isTranslationRevealed = false;
+            learningArea.classList.add('hidden');
+            currentPlayerInfo.classList.add('hidden');
+            flashcardArea.style.display = 'block';
+            completionArea.style.display = 'none';
+            playerNameInput.value = '';
+        }
+        
+        function restartFromBeginning() {
+            currentIndex = 0;
+            completedSlokas.clear();
+            flashcardArea.style.display = 'block';
+            completionArea.style.display = 'none';
+            updateCard();
+        }
+        
+        function toggleScoreboard() {
+            isScoreboardVisible = !isScoreboardVisible;
+            
+            if (isScoreboardVisible) {
+                scoreboardSection.classList.remove('hidden');
+                toggleScoreboardBtn.textContent = '🏆 Hide Scoreboard';
+                renderScoreboard();
+            } else {
+                scoreboardSection.classList.add('hidden');
+                toggleScoreboardBtn.textContent = '🏆 Show Scoreboard';
+            }
+        }
+        
+        function renderScoreboard() {
+            if (!isScoreboardVisible) return;
+            
+            if (allPlayers.length === 0) {
+                scoreboardContent.innerHTML = '<div class="empty-scoreboard"><p>No players yet. Be the first to start learning!</p></div>';
+                return;
+            }
+            
+            const sortedPlayers = [...allPlayers].sort((a, b) => {
+                if (b.completed_count !== a.completed_count) {
+                    return b.completed_count - a.completed_count;
+                }
+                return new Date(b.last_updated) - new Date(a.last_updated);
+            });
+            
+            let tableHTML = `
+                <table class="scoreboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Completed</th>
+                            <th>Sessions</th>
+                            <th>Last Active</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            sortedPlayers.forEach((player, index) => {
+                const rank = index + 1;
+                const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : 'rank-other';
+                const lastUpdated = new Date(player.last_updated);
+                const timeAgo = getTimeAgo(lastUpdated);
+                
+                tableHTML += `
+                    <tr>
+                        <td><span class="rank-badge ${rankClass}">${rank}</span></td>
+                        <td><strong>${player.player_name}</strong></td>
+                        <td>${player.completed_count} / ${slokas.length}</td>
+                        <td>${player.total_sessions}</td>
+                        <td>${timeAgo}</td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+            
+            scoreboardContent.innerHTML = tableHTML;
+        }
+        
+        function getTimeAgo(date) {
+            const seconds = Math.floor((new Date() - date) / 1000);
+            
+            if (seconds < 60) return 'Just now';
+            if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
+            if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
+            if (seconds < 604800) return `${Math.floor(seconds / 86400)}d ago`;
+            return date.toLocaleDateString();
+        }
+        
+        function showError(message) {
+            playerError.textContent = message;
+            playerError.classList.remove('hidden');
+        }
+        
+        function hideError() {
+            playerError.classList.add('hidden');
+        }
+        
+        function setLoadingState(isLoading) {
+            startSessionBtn.disabled = isLoading;
+            playerNameInput.disabled = isLoading;
+            
+            if (isLoading) {
+                startBtnText.classList.add('hidden');
+                startBtnLoading.classList.remove('hidden');
+            } else {
+                startBtnText.classList.remove('hidden');
+                startBtnLoading.classList.add('hidden');
+            }
+        }
+        
+        document.getElementById('flip-btn').addEventListener('click', flipCard);
+        document.getElementById('next-btn').addEventListener('click', nextCard);
+        document.getElementById('prev-btn').addEventListener('click', prevCard);
+        document.getElementById('restart-btn').addEventListener('click', restartFromBeginning);
+        flashcard.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('reveal-btn')) {
+                flipCard();
+            }
+        });
+        startSessionBtn.addEventListener('click', startSession);
+        endSessionBtn.addEventListener('click', endSession);
+        toggleScoreboardBtn.addEventListener('click', toggleScoreboard);
+        newSessionBtn.addEventListener('click', resetSession);
+        revealSanskritBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            revealSanskrit();
+        });
+        revealTranslationBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            revealTranslation();
+        });
+        
+        playerNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                startSession();
+            }
+        });
+        
+        async function onConfigChange(config) {
+            const mainTitle = config.main_title || defaultConfig.main_title;
+            const subtitle = config.subtitle || defaultConfig.subtitle;
+            
+            document.getElementById('main-title').textContent = mainTitle;
+            document.getElementById('subtitle').textContent = subtitle;
+        }
+        
+        initializeDataSdk();
+        
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle]
+                ])
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a775d7680037b92',t:'MTc2NDY0MjIzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
